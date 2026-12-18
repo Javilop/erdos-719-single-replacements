@@ -1,6 +1,6 @@
 # Single private replacements for four-sets
 
-**Javi Lopez · 18 December 2026** · [Article](paper.pdf) · [TeX source](paper.tex) · [Verification workflow](https://github.com/Javilop/erdos-719-single-replacements/actions/workflows/verify.yml)
+**Javi Lopez · 18 December 2026** · [Article](paper.pdf) · [TeX source](paper.tex) · [Lean 4](LEAN.md) · [Verification workflow](https://github.com/Javilop/erdos-719-single-replacements/actions/workflows/verify.yml)
 
 For a finite family of four-sets let τ be the fewest triples covering all of them by inclusion. Fix a maximum packing M of m four-sets, no two of which share a triple. A private replacement touches exactly one row of M and lies outside M.
 
@@ -18,7 +18,7 @@ python3 -B checks/verify.py
 
 [Algorithm](checks/construct.py) · [Verification guide](checks/README.md) · [Expected output](checks/counts.txt) · [File hashes](SHA256SUMS)
 
-Python 3.10 or later suffices. The construction takes a maximum packing as an input hypothesis. It checks the budget and verifies the returned cover directly. The general theorems are proved in the article. The finite computations test the construction and selected steps of the proof.
+Python 3.10 or later suffices. The construction takes a maximum packing as an input hypothesis. It checks the budget and verifies the returned cover directly. The [Lean 4 supplement](LEAN.md) proves Lemma 3, Theorem 6 in every rank and its conditional decomposition result. The proofs of Theorems 1 and 2 are in the article. Python tests the construction and selected steps on finite instances.
 
 ## Credits and licensing
 

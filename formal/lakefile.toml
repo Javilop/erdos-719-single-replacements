@@ -1,0 +1,12 @@
+name = "sauer719"
+version = "1.0.0"
+defaultTargets = ["Sauer719"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Sauer719"
+roots = ["Audit", "Base", "Contacts", "Decomposition", "Directions", "ExchangeAdd", "ExchangeContacts", "ExchangePay", "ExchangeShape", "ExchangeTips", "OneBridge", "OneDiscount", "OneFourth", "OneGeometry", "OneLone", "OneMixed", "OnePair", "OnePrice", "OneRule", "OneSelection", "OneTable", "OneTheorem", "OneTotal", "OrBent", "OrBook", "OrCode", "OrEven", "OrExcess", "OrExchange", "OrGeometry", "OrHall", "OrIsolated", "OrKeep", "OrMenus", "OrOffender", "OrOption", "OrOrient", "OrPair", "OrParity", "OrPick", "OrPieces", "OrPolicy", "OrRates", "OrRebate", "OrRelay", "OrRescue", "OrSymbols", "OrTheorem", "OrTip", "OrTop", "OrTotal", "OrTwoMarks", "Packing", "Pairings", "Statement", "TipDirections"]
