@@ -1,0 +1,13 @@
+six points, packing 1 maximum 35 applicable 35
+six points, packing 2 maximum 850 applicable 850
+six points, packing 3 maximum 4096 applicable 4096
+sample, maximum 2676 applicable 2672
+grown families, augmentable 1401 applicable 396
+families [('edges A', 542), ('edges B', 477), ('extras 2/0', 2), ('extras 3/0', 1), ('path size 2', 2), ('path size 3', 1), ('peel A', 538), ('peel B', 444), ('prescribed roots', 0)]
+joint patterns 16
+units [('extras 2/0', 1), ('extras 2/1', 2), ('extras 2/2', 1), ('extras 3/0', 1), ('extras 3/1', 4), ('extras 3/2', 5), ('extras 3/3', 2), ('path size 2', 4), ('path size 3', 12), ('prescribed roots', 8), ('tree size 2', 12)]
+five-cycles through fixed edge on seven points [('A', 12), ('B', 6)]
+three-edge paths, labelled sample [('A augmentable', 44), ('A paths', 68), ('A tested', 24), ('B augmentable', 80), ('B paths', 116), ('B tested', 36)]
+path calls [('edges A', 88), ('edges B', 92), ('extras 2/0', 8), ('path size 2', 8), ('peel A', 80), ('peel B', 92), ('prescribed roots', 0)]
+four-owner option tables on five symbols 165888
+negative controls rejected 12

@@ -1,0 +1,37 @@
+name: Verify the single-replacement bounds
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  private-replacements:
+    name: Mixed paths, trees and face covers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Record revision and check files
+        run: |
+          set -euo pipefail
+          mkdir results
+          git rev-parse HEAD | tee results/revision.txt
+          sha256sum --check SHA256SUMS | tee results/hashes.txt
+          python3 --version | tee results/python.txt
+      - name: Check menus, direct covers, examples and negative controls
+        run: |
+          set -euo pipefail
+          python3 -B checks/verify.py | tee results/replacements.txt
+          {
+            echo "### Single private replacements"
+            echo '~~~text'
+            cat results/replacements.txt
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: local-tests
+          path: results
+          if-no-files-found: error

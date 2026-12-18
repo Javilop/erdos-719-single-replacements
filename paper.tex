@@ -1,0 +1,736 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=32mm,right=32mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,multirow,xcolor,fancyhdr}
+\usepackage{fontspec,tikz}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Single private replacements for four-sets},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\linespread{1.29}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-single-replacements}{\texttt{github.com/Javilop/erdos-719-single-replacements}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}Packing and covering}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 18 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hole}{\mathcal D}
+\newcommand{\db}[2]{\binom{#1}{#2}}
+\newcommand{\ol}{\mathbin{\backslash}}
+\newcommand{\K}{K_{r+1}^{(r)}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\Kf}{K_4}
+\newcommand{\M}{\mathcal M}
+\newcommand{\J}{\mathcal J}
+\newcommand{\om}{\mathbin{\backslash}}
+\newcommand{\newsec}[2]{\newpage\sect{#1}{#2}}
+\newcommand{\tta}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+Single private replacements\\for four-sets\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 18 December 2026\par
+\medskip
+\heading{Abstract}
+We prove the triple covering bound $\tau\le 3\nu$ for families
+of four-sets with a maximum packing in which each row has a
+private replacement and every member touching a row with only
+one replacement touches at most two rows. The number of rows
+with only one choice is unrestricted. A version with weaker
+local hypotheses also allows rows with no replacement at an
+extra cost of one each. The proof uses two types of induced
+five-cycles. One type produces small trees with distinct choices
+of roots. The second type leaves paths of at most two edges
+whose triples can be chosen jointly.
+
+\sect{1}{The covering bound}
+Let $\F$ be any finite family of distinct four-sets. A face is
+a triple. Two members \emph{touch} if they share a face, including
+when equal. Otherwise they \emph{avoid} each other. Let $\tau$
+be the least number of faces covering all members by inclusion.
+Let $\nu$ be the maximum size of a packing, a subfamily whose
+members avoid one another.
+
+Fix a maximum packing $M$, $m=|M|$. Call its members rows.
+The \emph{owners} of a member are the rows it touches.
+A member outside $M$ with just one owner is private to that
+owner. A row is \emph{empty}, \emph{single} or \emph{rich}
+according as it has zero, one or at least two private members.
+Write $z$ for the number of empty rows.
+
+\heading{Theorem 1}
+If each member touching any row of the single class has at most two owners,
+then
+\[
+                        \tau\le 3m+z .
+\]
+Thus $z=0$ gives the four-set bound of Aharoni and
+Zerbib~\cite[Conjecture 1.10]{az} under this hypothesis.
+
+\newsec{2}{A more local hypothesis}
+We use $+$ and $-$ for insertion and deletion of a point. Write a
+single row and its private member as
+\[
+                  U_i=H_i+d_i,\qquad P_i=H_i+e_i .
+\]
+The three other four-sets on $U_i+e_i$ are
+$I_{i,b}=U_i-b+e_i$ for $b\in H_i$. Call those belonging to
+$\F$ the internal members at $i$.
+
+\heading{Theorem 2}
+The conclusion of Theorem~1 holds under the following two
+conditions.
+\begin{enumerate}
+\item Each single row has at most two internal members.
+\item Consider a member $T$ outside $M$ with no empty owner
+and at least two single owners. If $T$ avoids the private
+member of every one of its single owners, it has exactly two
+owners in total.
+\end{enumerate}
+In particular no restriction on the number of owners is imposed
+in condition 2 when just one owner is single.
+
+\heading{Deduction of Theorem 1}
+Condition 2 follows at once. Each internal member at $i$ has a
+second owner $V$, since it differs from $P_i$. To touch
+$I_{i,b}$ while avoiding $U_i$ and $P_i$, the row $V$ must
+contain $d_i,e_i$ and one point $h\in H_i-b$, together with
+a point outside $U_i+e_i$. It touches exactly the two internal
+candidates indexed by $H_i-h$. If all three candidates were
+present, counting incidences with second owners would give
+three on one side and an even number on the other.
+
+\heading{Scope}
+In~\cite{two} the additive term counts empty and single rows.
+Here all single rows are removed from that term under the
+displayed conditions. We do not assume any upper bound on the
+size of $M$ or on the number of members containing a given face.
+
+\newsec{3}{Four simultaneous choices}
+Fix $T\in\F\ol M$. An option at an owner $U_i$ is a private
+member avoiding $T$. Two options at the same owner touch,
+since otherwise they could replace their owner and increase
+the packing. Call an option isolated if it avoids every option
+at every other owner.
+
+\heading{Lemma 3}
+Suppose every owner has an option. Disregard owners having
+an isolated option. If at most four owners remain, and at most
+one of them lacks two distinct options, we can select pairwise
+avoiding options at every owner. This is impossible for a maximum
+packing, since we could then add $T$ as well.
+
+\heading{Codes}
+We recall the contact rule of~\cite[Sections 2--3]{two}.
+For this paragraph use fresh coordinate names. Write
+\[
+         U_i=T-a_i+x_i,\qquad P=U_i-c+y,\quad
+          c\in T-a_i,\quad y\notin T+x_i .
+\]
+The holes $a_i$ are distinct, as are the outside points $x_i$,
+by packing. In particular there are at most $|T|$ owners.
+Label $a_i,x_i$ with the same symbol $i$ and use fresh distinct
+labels elsewhere. Encode $P$ by $(i,j,l)$, using $j$ for $y$
+and $l$ for $c$. The symbols are distinct by privacy. Two distinct
+options at an owner agree in exactly one of their last two
+symbols.
+
+Across owners, contact is exactly transposition of the first
+symbol with either of the other two. Indeed with one common
+outside point, the two omitted pairs inside $T$ must coincide.
+Privacy excludes a cross match of an outside point with the
+other owner's outside point in this case, giving a swap of the
+first and third symbols. With two common outside points the
+omitted pairs must overlap. Privacy forces the second deletions
+to agree, giving a swap of the first two symbols. Both swaps
+give contact by inspection.
+
+\newsec{4}{Proof of Lemma 3}
+Set the isolated choices aside. If all remaining owners have two
+options, use~\cite[Lemma 2]{two}, which applies to a subset of
+the owners with the same private options. Otherwise fix the
+only choice at the exceptional owner. Induct on the number
+of remaining owners, retaining just two choices at each other
+position.
+
+The fixed code, say $(0,1,2)$ after renaming, rules out only
+$(1,0,2)$ and $(2,1,0)$. If neither is present, use the
+two-option result. If just one is present, remove owner 0
+and apply induction with the other choice at the affected
+owner now fixed.
+
+If both are present the other choices at owners 1 and 2
+are forced. Each differs from the excluded code there in just
+one of its last two entries. These two choices cannot touch.
+Indeed if they used each other's labels in the same slot,
+owner 1 would have to use 2 in the second slot or owner 2
+would have to use 1 in the third. Either would repeat a
+symbol or change both entries.
+
+There is at most one more owner. Give it label 3, distinct
+from $0,1,2$. By the swap rule, the possible codes there
+excluded by each of the two forced choices are as follows.
+Each forced choice excludes at most one.
+\[
+\begin{array}{c@{\qquad}cc}
+\toprule
+\text{owner} &\multicolumn{2}{c}{\text{possible exclusions at 3}}\\
+\midrule
+1 &(3,1,2)&(3,0,1)\\
+2 &(3,2,0)&(3,1,2)\\
+\bottomrule
+\end{array}
+\]
+Two different exclusions from different rows disagree in both
+final slots, so cannot be the two options at 3. Reinserting
+isolated choices proves the lemma.
+
+This argument permits outside symbols of any kind. The example
+in~\cite[Section 9]{two} shows why four cannot be increased to
+five in this selection statement.
+
+\newsec{5}{The first faces}
+For an empty row buy all four faces. For a single row buy
+$H_i$. The remaining budget at each single row is two faces.
+These must also account for the internal members.
+
+\heading{Rich rows}
+We use the following local conclusion
+of~\cite[Sections 5--7]{two}. Each rich row $U$ can buy at most
+three faces covering $U$ so that whenever a neighbor $T$ escapes
+them, $U$ has either two options or an isolated option for $T$.
+Here and below a neighbor lies outside $M$.
+
+For clarity, mark $b\in U$ if some private member deletes $b$.
+With at least two marks all private members have a common
+new point $y$, since they touch pairwise. With at least three
+marks cover all five four-sets in $U+y$ by pairing them and
+buying one face for the last. With two marks take both marked
+faces $U-b$ and the common face of the other two sets
+$U-c+y$ with $c$ unmarked. In either case an escaping neighbor
+introduces a different point and avoids at least two private
+members.
+
+With one mark $d$ the private members have form $H+e$ with
+$H=U-d$. If there are at least three, $H$ suffices. With two
+tips $e,f$ take all faces of $U$ except $U-b$ for a suitable
+$b\in H$. As proved in~\cite[Section 6]{two}, the only possible
+obstruction is
+\[
+ V=(U\ol\{b,c\})\cup\{e,f\}\in M,\qquad
+ V-d+b\text{ private to }V,\quad c\in H-b .
+\]
+Distinct pairs $\{b,c\}$ giving such rows cannot overlap by
+packing. Since $|H|=3$, a suitable $b$ exists.
+
+\heading{What remains}
+Consider all neighbors with no empty owner which contain
+no $H_i$ and are internal nowhere. Those with at most one single
+owner are covered by the rich rows, by Lemma~3. Every other
+one has precisely two owners, both single, by condition 2.
+
+\newsec{6}{A graph on the single rows}
+For each remaining two-owner member $T$ draw an edge $ij$
+between its owners. Then $P_i,P_j$ touch, since otherwise
+$T,P_i,P_j$ could replace $U_i,U_j$. The five sets in the
+order $U_i,T,U_j,P_j,P_i$ form an induced five-cycle under
+contact.
+
+The two swaps of Section~3 give the following two forms.
+Juxtaposition denotes a set of points. Within each display
+different letters denote different points, also distinct from
+the points of the indicated pair $R$.
+
+\heading{Type A}
+Here $d_i=d_j=d$, $e_i=e$, $e_j=f$. Put $C=efg$.
+\[
+\begin{array}{c@{\quad}cc@{\qquad}c}
+   & U & P & T\\
+  \midrule
+ i & dfgu & efgu & \multirow{2}{*}{$dguv$}\\
+ j & degv & efgv &
+\end{array}
+\]
+
+\heading{Type B}
+Here $e_i=e_j=e$, $d_i=d$, $d_j=w$, and $|R|=2$.
+\[
+\begin{array}{c@{\quad}cc@{\qquad}c}
+   & U & P & T\\
+  \midrule
+ i & Rbd & Rbe & \multirow{2}{*}{$Rdw$}\\
+ j & Rzw & Rze &
+\end{array}
+\]
+Indeed the swap of the first two symbols exchanges the two
+outside points and keeps the deletion inside $T$, giving A.
+Swapping first and third exchanges the holes while keeping
+the private tip, giving B.
+
+In A, $u,v$ are the respective points of $P_i,P_j$ outside
+their common triple. In B, $R=U_i\cap U_j$. The two rows and
+their private members therefore determine $T$ uniquely.
+The graph is simple. Denote the member on an edge by $T_{ij}$.
+
+\newsec{7}{The rule at a vertex}
+At vertex $i$ record the edge to $j$ as $(b,w,a,y)$ where
+\[
+           T_{ij}=U_i-b+w,\qquad P_j=P_i-a+y.
+\]
+Here $a,b\in H_i$ and $w,y$ are outside $U_i\cup P_i$.
+In A one has $b\ne a$, $w=y$. In B one has $b=a$, $w\ne y$.
+In the notation of Section~6 the records at $i$ are
+$(f,v,u,v)$ and $(b,w,b,z)$ respectively.
+Call two incident edges compatible if their $T$'s touch.
+They are compatible exactly when $b$ agrees or $w$ agrees.
+
+\heading{Lemma 4}
+For two incompatible edges at $i$, either $a$ agrees or $y$
+agrees.
+
+\heading{Proof}
+Take distinct neighbors $j,l$ of $i$. We first show $P_l$
+avoids $T_{ij}$. More generally if $Q$ is private to any third row and
+$Q$ touches $P_i$, then $Q$ avoids $T_{ij}$. To meet $T_{ij}$ while
+avoiding $U_i$ and $U_j$ it would have to contain both
+$d,w$ in B, or both $u,v$ in A. In B neither lies in $P_i$.
+In A it would then have to contain $g$ and one of $e,f$ to
+touch both $T_{ij}$ and $P_i$. But that gives contact with
+$U_j$ or $U_i$.
+
+So if the two $T$'s avoid each other, $P_j$ and $P_l$ must
+touch. Otherwise those four members replace the three rows,
+as each $T$ has just its two indicated owners.
+This proves the lemma by comparing $P_j,P_l$ at $P_i$.
+
+\heading{Two more restrictions}
+In A the other owner is $d_i e_i h w$ with
+$h$ the point of $H_i\ol\{a,b\}$. Distinct A edges there
+have distinct $w$ and distinct unordered pairs $\{a,b\}$,
+by packing. In B, for fixed $b$, the pairs $\{w,y\}$ at $i$
+are disjoint for different edges, again by packing.
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=.95cm,line width=.9pt,
+ row/.style={draw=ink,fill=white,rounded corners=3pt,inner sep=4pt},
+ opt/.style={row,draw=sea,text=sea,fill=sea!5}]
+ \node[row] (u) at (-1.9,0) {$U_i$};
+ \node[row] (v) at (1.9,0) {$U_j$};
+ \node[opt] (p) at (-1.12,-1.23) {$P_i$};
+ \node[opt] (q) at (1.12,-1.23) {$P_j$};
+ \node[row] (t) at (0,.72) {$T_{ij}$};
+ \draw[ink] (u)--(t)--(v);
+ \draw[sea] (u)--(p)--(q)--(v);
+ \node[align=left,anchor=west,text=ink,font=\small] at (2.65,-.27)
+  {The induced cycle.\\Each line denotes\\a shared triple.};
+\end{tikzpicture}
+\end{center}
+
+\newsec{8}{Assigning the B edges}
+An assignment of an edge to an endpoint makes that vertex
+responsible for covering the corresponding $T$. We first assign
+all B edges so that at every vertex the assigned members have
+a common face if nonempty.
+
+While some vertex has just one deletion $b$ among its remaining
+B edges, assign all those edges to it and remove them. They
+are covered by $U_i-b$. Ignore vertices now isolated in the
+B graph. Group the remaining edges by
+\[
+                    (e_i,\ H_i\cup H_j)
+\]
+and split each group into connected components. At $i$ the
+group is specified by $y$ in the record of Section~7.
+
+\heading{Each component is a tree on at most four vertices}
+Write $S=H_i\cup H_j$ in one group. There are at most four
+distinct triples $H_i$ in $S$, and they are distinct by packing.
+Every $d_i$ lies outside $S$, since otherwise $U_i=S$ would
+touch another row in the group. These $d_i$ are distinct
+since any two of the triples share two points. They differ
+from the common private tip $e$.
+
+On a cycle, the members $T_{ij}=(H_i\cap H_j)+d_i+d_j$ would
+avoid one another. Indeed incident edges share one $d$ and
+their pairs in $S$ meet in one point. Nonincident edges
+share no $d$. A private member at any cycle vertex avoids all
+these sets since it lies in $S+e$. This increases the packing,
+a contradiction.
+
+\heading{At most three trees meet a vertex}
+At $i$ there are at least two deletions $b$. Across distinct
+deletions the ordered pairs $(w,y)$ agree in at least one
+coordinate by Lemma~4. If one deletion occurs twice, its two
+disjoint pairs force every other deletion to use one of the
+two crossed pairs. There cannot be a third occurrence of that
+first deletion. Thus there are at most two values of $y$ in
+this case. Otherwise there are at most three, and if three,
+$i$ is a leaf of each of the three trees.
+
+\newsec{9}{Choosing the roots and assigning A edges}
+Any tree on two to four vertices has at most three leaves.
+Thus the vertices belonging to three trees have distinct
+representatives among their incident trees. Indeed three times
+the size of any subset counts its incidences and each tree
+receives at most three. Apply Hall's theorem and root the
+chosen trees at their respective representatives. Root the
+other trees arbitrarily.
+
+Assign each edge to the endpoint farther from the root. At
+most two edges are assigned at any vertex and, if two, they
+are in different groups there. Hence the two $y$'s differ.
+By Lemma~4 either they are compatible or $a$ agrees. But in
+B, $a=b$, so they are compatible in either case. This finishes
+the B assignment.
+
+\heading{A edges}
+Repeatedly assign a remaining A edge at an endpoint where
+it is compatible with every edge already assigned there and
+with every remaining A edge there. Stop when no such assignment
+is possible. All assigned edges at a vertex are pairwise
+compatible.
+
+\heading{The common face property persists}
+Pairwise compatible records have a common $b$ or a common
+$w$, as is seen by fixing two with distinct $b$. With common
+$b$ we can pay $U_i-b$. With common $w$ any two share a face.
+It remains to exclude three with common $w$ involving A.
+
+Use the A notation of Section~6 with record $(f,v,u,v)$.
+There cannot be another A with this $w=v$. For a B with
+$w=v$ the deletion cannot be $f$ since the resulting $T$ would
+be the same. Nor can it be $u$, since its other owner would
+contain $fgv$ and touch $P_j$. This leaves only $g$. Thus a
+third edge with the same $w$ is impossible.
+
+Any vertex with no remaining A edge can now pay one face for
+its assignments and one for the internal members, by condition 1.
+Together with $H_i$ this costs at most three.
+
+\newsec{10}{The shape of the remaining A edges}
+Fix any remaining edge $ij$ of type A. As in Section~6 put
+\[
+ P_i=efgu,\quad P_j=efgv,\quad C=efg,\quad T_{ij}=dguv .
+\]
+At each end there is an incompatible edge, assigned there or
+still remaining. An earlier A assignment there cannot be such
+an edge, by the rule of Section~9.
+
+\heading{Lemma 5}
+For every such incompatible edge $il$ the private member
+$P_l$ contains $C$. The same holds at $j$.
+
+\heading{Proof}
+By Lemma~4 the record of $il$ at $i$ has $a=u$ or $y=v$.
+The first gives the assertion immediately. Suppose $a\ne u$
+and $y=v$. It cannot be A since that would give $w=v$.
+It must be B with $a=b=g$, as $b=f$ would give compatibility.
+Consequently
+\[
+        U_l=fuvx,\qquad P_l=efuv,\qquad T_{il}=dfux
+\]
+for a new point $x$. In particular $U_l$ meets $U_j$ only
+in $v$ and cannot be the other endpoint of an edge from $j$.
+
+Take an incompatible edge $js$ at $j$. The symmetric exception
+would give $P_s=efuv=P_l$, impossible. Thus $P_s=C+t$,
+with $t$ distinct from $u,v$ and outside $C+d$.
+It avoids $P_l$. The member $T_{js}$ is of the form
+$degy$ in B, or $devt$ in A, and avoids $dfux$ in both cases.
+In B the possible point $y$ contributes at most one more
+common point besides $d$.
+
+The three edge members and the two private members $P_l,P_s$
+now replace four rows. Indeed each of the latter touches
+\emph{both} $P_i,P_j$, so avoids the members of the edges to
+which it is not incident by the argument of Lemma~4.
+In particular $P_l$ avoids $T_{js}$ because $P_l$ touches
+$P_j$, and $P_s$ avoids $T_{il}$ because $P_s$ touches $P_i$.
+This contradiction proves Lemma~5.
+
+\newsec{11}{Only one or two edges in a component}
+Two remaining A edges incident at $i$ cannot have the same $b$.
+Suppose they did. They then have different $a$ and different
+$w$ by Section~7. In fact there are at most two incident A
+edges in total. For if there were three, their ordered pairs
+$(b,a)$ would orient all three pairs of a three-set. Any two
+would agree in the first or the second coordinate by Lemma~4
+and the distinct $w$'s. This would require all three vertices
+to be sources or sinks in an oriented triangle, which is impossible.
+
+Each of the two remaining A edges in the supposition therefore
+has an incompatible assigned B edge at $i$. By Lemma~5 this
+B edge deletes the point $a$ of that A edge. It cannot be
+incompatible with the other A edge since the latter's $a$
+differs. To be compatible with the other A edge it must use
+the latter's $w$, as the deletions differ. The two assigned B
+edges would thus have distinct deletions and distinct $w$'s,
+contrary to their compatibility.
+
+\heading{A common triple}
+Adjacent remaining A edges are therefore incompatible. By
+Lemma~5, along a component the private members have a common
+triple $C$, and by the A description all rows have the same
+$d$. In particular at vertex $i$ there is some $z_i$ with
+\[
+             P_i=C+z_i,\qquad U_i=(C-e_i)+d+z_i .
+\]
+Here $e_i\in C$, the $z_i$ are distinct and outside $C+d$,
+and no two vertices of the component have the same $e_i$
+since that would give three common points of their rows.
+
+There are at most three vertices. A triangle is impossible.
+Its three edge members, of the form
+$(C\ol\{e_i,e_j\})+d+z_i+z_j$, avoid one another.
+Any one of the three private members avoids them all.
+This would replace three rows by four.
+Thus every nontrivial component is one edge or a path of two.
+
+\newsec{12}{The extra assignments}
+For a nontrivial component as in Section~11 consider the
+three faces
+\[
+                  L_x=(C-x)+d\qquad (x\in C).
+\]
+These cover all internal members at its vertices. Indeed deleting
+$z_i$ from $U_i+e_i$ gives $C+d$, and deleting $x\in C-e_i$
+leaves a set containing $L_x$.
+They also cover every assignment at $i$ deleting $z_i$,
+through $L_{e_i}$.
+
+Call any other assignment at $i$ an \emph{extra}. By Lemma~5
+an extra must be compatible with every remaining A edge there,
+since an incompatible assigned edge is B and must delete $z_i$.
+Recall that the record of a remaining edge $ij$ at $i$ is
+\[
+                        (e_j,z_j,z_i,z_j).
+\]
+
+\heading{Claim}
+There is at most one extra at any vertex $i$. If present it
+deletes $e_j$ for some neighbor $j$ on the path. At a leaf
+with an extra there is exactly one assignment deleting $z_i$,
+and its member shares a face with the extra.
+
+\heading{Leaf}
+There is an assigned B edge incompatible with $ij$, by the
+stopping rule. It deletes $z_i$ and its new point $w$ differs
+from $z_j$. An extra must use this same $w$ to be compatible
+with the B edge. To be compatible with $ij$ it must therefore
+delete $e_j$. This determines the extra, and conversely forces
+every B assignment deleting $z_i$ to use the extra's new point.
+Since no two edge members coincide, the claim follows.
+
+\heading{Middle of a path}
+Here the two remaining edges have different deletions and
+different new points. A compatible extra must take the deletion
+of one and the new point of the other. The two possible extras
+are incompatible, so at most one has been assigned.
+
+\newsec{13}{Paying jointly}
+At each component with $s=2$ or $3$ vertices we have $2s$
+faces available in addition to the $H_i$. Start with the three
+$L_x$ of Section~12. It remains to cover the edges of the path
+and the extras. An extra at $i$ deleting $e_j$ can be covered
+together with the edge $ij$ by the face $U_i-e_j$.
+
+\heading{Three vertices}
+For each edge take this face at every end which has an extra
+deleting the other end's point $e_j$. For an edge with no
+such request pay one face at either end. At most one edge has
+requests from both ends since the middle vertex has at most
+one extra. The cost is at most $3+3=6$.
+
+\heading{Two vertices}
+If there is at most one extra, one more face suffices by the
+same rule. The total is at most four.
+
+Suppose both ends have extras. Write $e_i=e$, $e_j=f$ and
+$C=efg$. Use precisely the following four payments, allowing
+duplicates to be discarded.
+\[
+ \begin{array}{cl}
+  1,2 & L_f,\ L_g\\[1mm]
+  3 & U_j-e\\[1mm]
+  4 & \text{the common face of the two assignments at }i .
+ \end{array}
+\]
+The fourth payment exists by Section~12. The third covers
+the edge $ij$ and the extra at $j$. All assignments deleting
+$z_j$ are covered by $L_f$.
+The only internal member that could need the omitted $L_e$
+is $(U_j+f)-e$, and it contains $U_j-e$.
+
+This accounts for all assignments, internal members and remaining
+edges. Together with Section~9 each single row costs at most
+three on average. The rich rows cost at most three each and
+the empty rows four each, proving Theorem~2.
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=1cm,line width=.85pt,
+  box/.style={draw=ink,rounded corners=3pt,inner sep=4pt,fill=white}]
+ \node[box] (a) at (-3,0) {$U_1$};
+ \node[box] (b) at (0,0) {$U_2$};
+ \node[box] (c) at (3,0) {$U_3$};
+ \draw[ink] (a)--node[above,font=\small]{$T_{12}$}(b)--node[above,font=\small]{$T_{23}$}(c);
+ \draw[sea,->] (a.south) to[bend right=22] (-1.55,-.15);
+ \draw[sea,->] (b.south) to[bend left=22] (-1.45,-.15);
+ \draw[sea,->] (c.south) to[bend left=22] (1.55,-.15);
+\end{tikzpicture}\\[-1mm]
+{\small Three requests. Only one edge is charged twice.}
+\end{center}
+
+\newsec{14}{A second criterion, in any rank}
+For this section let $\F$ consist of $k$-sets, $k\ge3$, with
+$(k-1)$-faces, using the same definitions. Let $p$ count empty
+and single rows. Take any subset $S$ of the single rows and
+choose a two-set $D_i\subset H_i$ at each $i\in S$.
+Call a member $T$ outside $M$ exposed at $i$ if it touches
+$U_i$, avoids $P_i$, and omits a point of $D_i$.
+
+\heading{Theorem 6}
+Suppose no member is exposed at two rows of $S$. For each
+member exposed at a row of $S$, suppose at most four of its
+owners lack an isolated option. Then
+\[
+                     \tau\le (k-1)m+p-|S| .
+\]
+The second condition is automatic for $k\le4$.
+
+\heading{Proof}
+Use~\cite[Sections 5--7]{two} unchanged at rich rows and cover
+empty and unselected single rows in full. At $i\in S$ take
+\[
+         U_i-b \quad(b\in U_i\ol D_i),\qquad
+                   (U_i\ol D_i)+e_i .
+\]
+The cost is $k-1$. These faces include $H_i$ and cover every
+neighbor $U_i-b+e_i$. Thus every unpaid neighbor at $i$ is
+exposed and has $P_i$ as an option. With one such owner apply
+Lemma~3. With none use~\cite[Lemma 2 and Section 5]{two}
+after setting isolated options aside. This gives the bound.
+
+\heading{Testing the first condition for four-sets}
+A variable $x_{ib}$ means $b\in H_i\ol D_i$. Forbid two true
+variables at one row. For each pair of selected owners of $T$
+whose private members both avoid $T$, add $x_{ib}\lor x_{jc}$
+for the two deletions $b,c$. Any satisfying assignment can
+be extended to exactly one true variable per row by filling
+empty rows of variables. This is a 2-SAT test~\cite{apt}.
+
+\newsec{15}{The decomposition consequence}
+For an $r$-uniform hypergraph $G$ on $n$ vertices with $r\ge2$,
+let $\F$ consist of the vertex sets of copies of $\K$ in $G$.
+Here $k=r+1$. Two such simplices share an edge of $G$ exactly
+when their vertex sets touch. If $\tau\le rm$ then the bound
+of Erdős and Sauer~\cite{bloom,er} holds for $G$.
+
+Indeed, deleting the edges of a face cover destroys all the
+simplices. If $G$ has $h$ edges then
+\[
+                h-rm\le h-\tau\le\ex_r(n,\K) .
+\]
+The $m$ simplices of a maximum packing and the remaining edges
+as single pieces give precisely $h-rm$ complete pieces.
+
+In particular this applies in rank $r=3$ under Theorem~1 or
+Theorem~2 with $z=0$, and whenever the right side in Theorem~6
+is at most $rm$. These are sufficient conditions on a maximum
+packing. Sections~1--13 apply also to four-set families
+that are not simplex families.
+
+\heading{Finding the cover}
+Given a maximum packing satisfying Theorem~2, the proof constructs
+a cover in polynomial time in the size of the explicit family.
+One can tabulate the owners of each member by inclusion checks,
+compute the single and rich rows and then construct the simple
+graph of Section~6. The matching of roots in Section~9 uses
+ordinary bipartite matching. Each successive assignment removes
+an edge, and the final joint accounts involve at most three rows
+at a time.
+
+Finding the maximum packing itself is not part of this running
+time assertion. A proposed list of faces can be checked directly
+without knowing that the packing is maximum.
+
+\newsec{16}{Reproduction and credits}
+The article, source, cover algorithm and tests are at
+\begin{center}
+\repo
+\end{center}
+The implementation takes a family of four-sets and a maximum
+packing satisfying Theorem~2. It checks the resulting face
+sizes, count and coverage directly. Run
+\texttt{python3 -B checks/verify.py} from the repository root.
+
+\heading{Direct tests}
+On six points the complement pairs of a packing are disjoint.
+For each nonzero packing size fix the first consecutive pairs
+as those complements. Exhausting families with this normalized
+maximum packing gives $35$, $850$ and $4\,096$ cases.
+All pass. The tests also check eligible families from random
+samples and from induced five-cycles grown one edge at a time,
+confirming maximum size by separate searches.
+
+\heading{Local tests}
+With the two central edges of Section~6 fixed in turn, the code
+tests three-edge paths on small ground sets using intersections.
+It checks all sixteen joint assignment patterns described in
+Sections~12--13 on explicit labeled templates, including the
+double extra. It also checks the choice step of Lemma~3 on
+$165\,888$ tables with four owners and five available symbols.
+Twelve negative controls are included. The finite tests illustrate
+and check the construction. The general proofs are the written
+arguments above.
+
+\heading{Credits}
+Davis and contributors~\cite{exch,multi} use private replacements
+at different faces. The option argument in~\cite[Lemma 6]{four}
+and the more general selection rule in~\cite{two} are the
+starting points here. Javi Lopez directed the investigation with
+extensive assistance from OpenAI Codex for the mathematical
+arguments, literature searches, programming, tests, and preparation
+and revision of this article. The author takes responsibility
+for the result.
+
+\newpage
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{8pt}
+\bibitem{apt} B. Aspvall, M. F. Plass and R. E. Tarjan.
+\href{https://mathweb.ucsd.edu/~sbuss/CourseWeb/Math268_2007WS/2SAT.pdf}{A linear-time algorithm for testing the truth of certain quantified Boolean formulas}.
+Information Processing Letters \textbf{8} (1979), 121--123.
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+arXiv:1611.07497.
+\bibitem{bloom} T. F. Bloom (ed.).
+\href{https://www.erdosproblems.com/719}{Erdős Problems, problem 719}.
+\bibitem{exch} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/EXCHANGES.md}{Two reductions for the exact Erdős--Sauer problem}, 12 December 2026.
+\bibitem{multi} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/f52a94a8521f3c746e514e5f06e9d9279bb65230/docs/research-results/erdos-sauer-multiplicity/MULTIPLICITY.md}{The Erdős--Sauer bound at multiplicity three and up to order $r\log r$}, 12 December 2026.
+\bibitem{er} P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{four} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-link-covers/blob/055b73d370aba5a876f3db7c966438d5b02333a7/paper.pdf}{Pair covers of triples and triple covers of four-sets}.
+17 December 2026, Sections 10--11.
+\bibitem{two} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-two-replacements/blob/01b4d012cbb1bac2886cdc617f5d31caaa56d991/paper.pdf}{Two private replacements in every rank}.
+18 December 2026. \href{https://github.com/Javilop/erdos-719-two-replacements/tree/01b4d012cbb1bac2886cdc617f5d31caaa56d991}{Source and formal development}.
+\end{thebibliography}
+\endgroup
+\end{document}
